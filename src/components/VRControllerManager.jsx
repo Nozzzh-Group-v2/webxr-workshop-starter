@@ -1,4 +1,3 @@
-// src/components/VRControllerManager.jsx
 import React, { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import {
@@ -30,7 +29,11 @@ function ButtonPressIndicator({ label, isPressed, color = "#00ff88" }) {
 
   return (
     <group>
-      <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
+      <mesh
+        ref={ringRef}
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.005, 0]}
+      >
         <ringGeometry args={[0.006, 0.01, 16]} />
         <meshBasicMaterial
           color={color}
@@ -86,7 +89,9 @@ export function VRControllerDisplay() {
             weakMagnitude: 0.6,
           });
         }
-      } catch (e) { /* Haptics not supported */ }
+      } catch (e) {
+        /* Haptics not supported */
+      }
     }
   });
 
@@ -103,7 +108,9 @@ export function VRControllerDisplay() {
             weakMagnitude: 0.3,
           });
         }
-      } catch (e) { /* Haptics not supported */ }
+      } catch (e) {
+        /* Haptics not supported */
+      }
     }
   });
 
